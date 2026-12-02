@@ -22,6 +22,12 @@ load_dotenv()
 
 api_key = os.getenv("GEMINI_API_KEY")
 
+if not api_key:
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except (FileNotFoundError, KeyError):
+        api_key = None
+
 client = genai.Client(api_key=api_key) if api_key else None
 
 # Technical skills list
@@ -437,14 +443,7 @@ if center.button(
 
                     # Local debugging information
                     # Remove this section before deployment
-                    with st.expander("View technical error details"):
-
-                        if api_key:
-                            error_message = error_message.replace(
-                                api_key, "[HIDDEN]"
-                            )
-
-                        st.code(error_message)
+                    
 
 # Footer
 st.html("""
